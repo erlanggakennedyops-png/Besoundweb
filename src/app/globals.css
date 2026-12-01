@@ -574,3 +574,50 @@
   .np-controls .np-play { width: 80px !important; min-width: 80px !important; max-width: 80px !important; height: 80px !important; max-height: 80px !important; }
   .np-lyrics-hint { min-height: 50px !important; }
 }
+
+
+/* v1.8.0 - Music First home; remove player helper copy while preserving swipe gestures */
+.home-music-first{width:100%;max-width:1180px;margin:0 auto;padding:8px 0 28px}
+.home-section-label{font-size:11px;letter-spacing:3px;font-weight:800;color:#f18132;margin:8px 0 14px}
+.home-featured{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(180px,.95fr);align-items:center;gap:clamp(16px,3vw,34px);width:100%;padding:14px;border:1px solid rgba(225,166,91,.28);border-radius:24px;background:linear-gradient(125deg,#24170f,#382012 58%,#1a120e);color:#f8e8d6;text-align:left;cursor:pointer;overflow:hidden}
+.home-featured-art{position:relative;aspect-ratio:1.12/1;min-height:180px;max-height:360px;overflow:hidden;border-radius:17px;background:#21160f}
+.home-featured-art img{width:100%;height:100%;object-fit:cover;display:block}
+.home-featured-play{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f18132;color:#fff;box-shadow:0 8px 24px #0006}
+.home-featured-play svg{width:23px;height:23px}
+.home-featured-info{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px}
+.home-featured-info b{font-family:Georgia,serif;font-size:clamp(25px,4vw,46px);line-height:1.08;overflow-wrap:anywhere}
+.home-featured-info small{font-size:15px;color:#c8ad96}
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 34px}
+.home-shortcut{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid rgba(225,166,91,.22);border-radius:19px;background:#21160f;color:#f8e8d6;text-align:left;cursor:pointer}
+.home-shortcut>img,.home-shortcut-icon{width:62px;height:62px;flex:0 0 62px;border-radius:14px;object-fit:cover}
+.home-shortcut-icon{display:grid;place-items:center;background:#3a2516;color:#f5a34c}
+.home-shortcut-icon svg{width:31px;height:31px}
+.home-shortcut>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.home-shortcut b{font-size:13px;letter-spacing:1.5px}
+.home-shortcut small{font-size:12px;color:#bda58e}
+.home-shortcut>svg{color:#f5a34c;flex:0 0 auto}
+.home-recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.home-recent-head h2{margin:0;font-family:Georgia,serif;font-size:clamp(25px,3vw,34px);color:#f8e8d6}
+.home-recent-head .text-button{white-space:nowrap}
+@media(max-width:800px){
+ .home-music-first{padding:4px 0 24px}
+ .home-section-label{margin:8px 2px 12px}
+ .home-featured{grid-template-columns:1fr;gap:0;padding:10px;border-radius:21px}
+ .home-featured-art{width:100%;aspect-ratio:1.35/1;min-height:0;max-height:none;border-radius:15px}
+ .home-featured-info{padding:14px 8px 10px;gap:6px}
+ .home-featured-info b{font-size:clamp(23px,6vw,31px)}
+ .home-featured-info small{font-size:14px}
+ .home-shortcuts{gap:10px;margin:14px 0 28px}
+ .home-shortcut{gap:8px;padding:9px;border-radius:16px}
+ .home-shortcut>img,.home-shortcut-icon{width:48px;height:48px;flex-basis:48px;border-radius:12px}
+ .home-shortcut b{font-size:10px;letter-spacing:1px}
+ .home-shortcut small{font-size:10px}
+ .home-shortcut>svg{width:18px;height:18px}
+ .home-recent-head{margin-bottom:12px}
+}
+@media(max-width:360px){
+ .home-shortcut{gap:6px;padding:8px}
+ .home-shortcut>img,.home-shortcut-icon{width:42px;height:42px;flex-basis:42px}
+ .home-shortcut b{font-size:9px}
+}
+.now-playing-overlay .np-lyrics-hint,.now-playing-overlay .np-version{display:none!important}
