@@ -91,3 +91,17 @@
  .mobile-nav button{min-width:54px;min-height:52px}
 }
 @media(max-height:760px){.now-playing-art{max-height:27dvh;width:min(58vw,300px)}.np-controls .np-play{width:64px;height:64px}.np-app-header{margin-bottom:4px}.np-lyrics-hint{min-height:42px}}
+
+
+/* v1.7 - lyrics/player handoff: touch gestures and persistent playback */
+.now-playing-overlay{touch-action:pan-y;overscroll-behavior-y:contain;}
+.lyrics-overlay{touch-action:pan-y;overscroll-behavior-y:contain;}
+.lyrics-close{cursor:pointer;min-height:48px;padding:10px 14px;border-radius:12px;}
+.lyrics-cover{margin-top:14px;}
+.lyrics-text{padding-bottom:calc(90px + env(safe-area-inset-bottom));}
+@media(max-width:800px){
+ .now-playing-overlay{padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+ .np-lyrics-hint{margin-top:clamp(8px,2vh,20px);min-height:58px;gap:8px;}
+ .np-lyrics-hint span{font-size:11px;letter-spacing:2.4px;}
+ .lyrics-overlay{padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+}
