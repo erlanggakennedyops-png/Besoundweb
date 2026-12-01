@@ -60,12 +60,16 @@ export default function PageHome(){
  <div className="now-playing-meta"><h1>{current.title}</h1><p>{current.artist}</p></div>
  <div className="np-progress-wrap"><div className="np-progress-accent"/><div className="np-progress-main"><input aria-label="Posisi lagu" type="range" min="0" max={duration||100} value={Math.min(position,duration||100)} onChange={e=>{if(audio.current)audio.current.currentTime=Number(e.target.value)}}/><div className="np-time-row"><span>{fmt(position)}</span><span>{fmt(duration)}</span></div></div></div>
  <div className="np-controls">
-  <button className={shuffleOn?'selected':''} onClick={()=>setShuffleOn(v=>!v)} aria-label="Shuffle"><Shuffle size={22}/></button>
-  <button onClick={()=>next(-1)} aria-label="Previous"><SkipBack size={27}/></button>
-  <button className="np-play" onClick={toggle} aria-label={playing?'Pause':'Play'}>{playing?<Pause fill="currentColor" size={34}/>:<Play fill="currentColor" size={34}/>}</button>
-  <button onClick={()=>next(1)} aria-label="Next"><SkipForward size={27}/></button>
-  <button className={repeatOn?'selected':''} onClick={()=>setRepeatOn(v=>!v)} aria-label="Repeat"><Repeat size={23}/></button>
-  <button onClick={()=>setQueueOpen(v=>!v)} aria-label="Queue"><ListMusic size={24}/></button>
+  <div className="np-controls-side np-controls-left">
+   <button className={shuffleOn?'selected':''} onClick={()=>setShuffleOn(v=>!v)} aria-label="Shuffle"><Shuffle size={25}/></button>
+   <button onClick={()=>next(-1)} aria-label="Previous"><SkipBack size={30}/></button>
+  </div>
+  <button className="np-play" onClick={toggle} aria-label={playing?'Pause':'Play'}>{playing?<Pause fill="currentColor" size={42}/>:<Play fill="currentColor" size={42}/>}</button>
+  <div className="np-controls-side np-controls-right">
+   <button onClick={()=>next(1)} aria-label="Next"><SkipForward size={30}/></button>
+   <button className={repeatOn?'selected':''} onClick={()=>setRepeatOn(v=>!v)} aria-label="Repeat"><Repeat size={27}/></button>
+   <button onClick={()=>setQueueOpen(v=>!v)} aria-label="Queue"><ListMusic size={29}/></button>
+  </div>
  </div>
  <button className="np-lyrics-hint" onClick={openLyrics} aria-label="Buka lirik"><ChevronUp size={25}/><span>SWIPE UP FOR LYRICS</span><small>Geser layar ke atas atau ketuk di sini</small></button>
  <div className="np-version">BESOUND WEB · GOLDEN DUSK</div>
