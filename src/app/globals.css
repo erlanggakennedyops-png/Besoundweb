@@ -41,3 +41,19 @@
 .np-queue-current{font-size:9px;color:#f18132;letter-spacing:1px}
 @media(max-width:800px){.now-playing-overlay{padding:calc(env(safe-area-inset-top) + 18px) 22px calc(92px + env(safe-area-inset-bottom));}.np-app-header{margin-bottom:22px}.np-kicker{margin-top:8px}.now-playing-art{width:min(78vw,530px);max-height:39vh}.now-playing-meta h1{font-size:30px}.np-progress-wrap{margin-top:0}.np-controls .np-play{width:96px;height:96px}.np-controls{gap:2px;margin-bottom:8px}.np-lyrics-hint{gap:12px;margin-bottom:10px}.np-version{font-size:10px}}
 @media(max-height:760px){.np-app-header{margin-bottom:12px}.now-playing-art{width:min(62vw,360px);max-height:34vh}.np-controls .np-play{width:76px;height:76px}.np-lyrics-hint{gap:7px;margin-bottom:4px}}
+
+/* v1.5 interaction and mobile polish */
+.now-playing-overlay{touch-action:none;overscroll-behavior:contain;min-height:100dvh;box-sizing:border-box;padding-top:calc(env(safe-area-inset-top) + 14px)}
+.np-app-header{margin-bottom:clamp(8px,2vh,18px)}
+.np-progress-accent{display:none}
+.np-progress-wrap{min-height:48px;gap:0;margin:8px auto 16px}
+.np-progress-main input{appearance:none;-webkit-appearance:none;height:7px;border-radius:99px;background:#5b3b28;outline:none}
+.np-progress-main input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#f18132;border:0}
+.np-progress-main input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f18132;border:0}
+.np-controls{margin-bottom:clamp(4px,1.4vh,12px)}
+.np-lyrics-hint{touch-action:manipulation;cursor:pointer}
+.mobile-nav{z-index:30;pointer-events:auto}
+.mobile-nav button{pointer-events:auto;cursor:pointer;position:relative;z-index:31}
+.now-playing-overlay{z-index:24}
+.lyrics-overlay{z-index:35;touch-action:pan-y;overscroll-behavior:contain}
+@media(max-width:800px){.now-playing-overlay{padding-left:20px;padding-right:20px;padding-bottom:calc(86px + env(safe-area-inset-bottom));}.np-app-header p{font-size:12px}.now-playing-art{width:min(76vw,390px);max-height:38vh}.np-progress-wrap{margin-top:8px}.np-controls button{min-width:34px}.np-controls .np-play{width:88px;height:88px}.np-lyrics-hint{margin-top:4px}}
