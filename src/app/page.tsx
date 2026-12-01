@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useRef,useState,type TouchEvent as ReactTouchEvent} from 'react';
-import {Home,Disc3,Globe2,Library,UserRound,Search,Play,Pause,SkipBack,SkipForward,Shuffle,Repeat,ListMusic,LogIn,LogOut,Music2,Heart,X,ChevronDown,Plus,Upload,ShieldCheck,Trash2,Save,ArrowLeft,MoreVertical,Headphones} from 'lucide-react';
+import {Home,Disc3,Globe2,Library,UserRound,Search,Play,Pause,SkipBack,SkipForward,Shuffle,Repeat,ListMusic,LogIn,LogOut,Music2,Heart,X,ChevronDown,ChevronUp,Plus,Upload,ShieldCheck,Trash2,Save,ArrowLeft,MoreVertical,Headphones} from 'lucide-react';
 import {supabase,type Song} from '@/lib/supabase';
 
 type Page='Home'|'Bei Song'|'Global Music'|'Playlist'|'Library'|'Profile'|'Admin';
@@ -83,6 +83,7 @@ export default function PageHome(){
    <button onClick={()=>setQueueOpen(v=>!v)} aria-label="Queue"><ListMusic size={29}/></button>
   </div>
  </div>
+ <button className="np-lyrics-hint" onClick={openLyrics} aria-label="Buka lirik"><ChevronUp size={24}/><span>SWIPE UP FOR LYRICS</span></button>
  {queueOpen&&<div className="np-queue-panel"><div className="np-queue-head"><b>Berikutnya</b><button onClick={()=>setQueueOpen(false)} aria-label="Tutup antrean"><X size={19}/></button></div>{(queue.length?queue:songs).map((song,i)=><button className="np-queue-item" key={`${song.id}-${i}`} onClick={()=>{play(song);setQueueOpen(false)}}><span>{i+1}</span><span><b>{song.title}</b><small>{song.artist}</small></span>{current.id===song.id&&<span className="np-queue-current">NOW</span>}</button>)}</div>}
  </section>}{lyricsOpen&&<div className="lyrics-overlay" onTouchStart={handleLyricsTouchStart} onTouchEnd={handleLyricsTouchEnd} onTouchCancel={()=>{touchStartY.current=null}} onPointerDown={e=>{if(e.pointerType!=='touch')touchStartY.current=e.clientY}} onPointerUp={e=>{if(e.pointerType!=='touch'&&touchStartY.current!==null&&e.clientY-touchStartY.current>55)closeLyrics();touchStartY.current=null}} onPointerCancel={()=>{touchStartY.current=null}}><button className="lyrics-close" onClick={closeLyrics}><ChevronDown/> Tutup · kembali ke pemutar</button><div className="lyrics-cover">{current.cover_url&&<img src={current.cover_url}/>}<h2>{current.title}</h2><p>{current.artist}</p></div><div className="lyrics-text">{current.lyrics||'Lirik belum tersedia untuk lagu ini.'}</div></div>}</>}
  <audio ref={audio} onEnded={()=>{if(repeatOn&&audio.current){audio.current.currentTime=0;audio.current.play().catch(()=>setPlaying(false))}else next(1)}} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}/><nav className="mobile-nav">{nav.map(([n,I])=><button key={n} className={page===n?'active':''} onClick={()=>navigateTo(n)}><I size={19}/><span>{n}</span></button>)}</nav>
