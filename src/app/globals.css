@@ -230,3 +230,46 @@
   .np-progress-wrap{margin:8px auto 18px}
   .np-lyrics-hint{margin:12px auto 10px;gap:9px}
 }
+
+/* v1.7.3: prevent central play button overlapping next */
+.np-controls{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:clamp(4px,2vw,14px) !important;
+  width:min(100%,560px) !important;
+  min-height:96px !important;
+  padding:0 4px !important;
+  margin:0 auto 12px !important;
+}
+.np-controls button{
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  width:auto !important;
+  height:52px !important;
+  z-index:2 !important;
+  display:grid !important;
+  place-items:center !important;
+}
+.np-controls .np-play{
+  position:relative !important;
+  left:auto !important;
+  top:auto !important;
+  transform:none !important;
+  flex:0 0 clamp(76px,22vw,92px) !important;
+  width:clamp(76px,22vw,92px) !important;
+  min-width:clamp(76px,22vw,92px) !important;
+  height:clamp(76px,22vw,92px) !important;
+  border-radius:50% !important;
+  z-index:3 !important;
+  margin:0 !important;
+}
+@media(max-width:380px){
+  .np-controls{gap:2px !important;padding:0 !important}
+  .np-controls button:not(.np-play) svg{width:21px;height:21px}
+  .np-controls .np-play{flex-basis:72px !important;width:72px !important;min-width:72px !important;height:72px !important}
+}
